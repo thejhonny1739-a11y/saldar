@@ -8,9 +8,10 @@ import * as deudasUI from './deudas-ui.js';
 import * as compromisosUI from './compromisos-ui.js';
 import * as cuentasUI from './cuentas-ui.js';
 import * as nube from './nube.js';
+import * as importarUI from './importar-ui.js';
 
 const app = document.getElementById('app');
-const VERSION_APP = '1.6.0';
+const VERSION_APP = '1.7.0';
 const LARGO_PIN = 6;
 const BLOQUEO_SEGUNDOS = 60; // se bloquea al volver tras estar tanto tiempo en segundo plano
 
@@ -277,6 +278,7 @@ const VISTAS = {
       <button class="btn" id="respaldar" style="max-width:none;margin-top:0">Exportar respaldo</button>
       <button class="btn sec" id="restaurar" style="max-width:none">Restaurar desde un archivo</button>
       <button class="btn sec" id="recordar" style="max-width:none">Recordarme el respaldo cada mes</button>
+      <button class="btn sec" id="importarHoja" style="max-width:none">Importar desde una hoja (CSV)</button>
       <div class="seccion">Aplicación</div>
       <button class="btn sec" id="actualizar" style="max-width:none;margin-top:0">Buscar actualización</button>
       <button class="btn" id="bloquear" style="max-width:none">Bloquear ahora</button>
@@ -499,6 +501,7 @@ function enlazarAjustes() {
     const r = await entregarICS('Saldar-recordatorio-respaldo.ics', respaldoICS(), 'Recordatorio de respaldo');
     aviso(r === 'cancelado' ? 'Cancelado' : 'Recordatorio listo para el Calendario');
   };
+  document.getElementById('importarHoja').onclick = () => importarUI.abrir(ctx);
   document.getElementById('actualizar').onclick = buscarActualizacion;
   document.getElementById('bloquear').onclick = bloquear;
   document.getElementById('cambiar').onclick = bloquear;
