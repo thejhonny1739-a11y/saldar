@@ -1,6 +1,7 @@
 // Pantallas de deudas: inicio, lista, detalle, formulario y abonos.
 // `ctx` lo entrega app.js: { sesion(), guardar(), ir(tab, sub), aviso(texto) }.
 import { esc, pesos, miles, fechaCorta, mesAnio, desdeISO, modal, enlazarMonto } from './util.js';
+import * as presupuestosUI from './presupuestos-ui.js';
 import * as C from './calculos.js';
 import * as V from './vinculos.js';
 import * as Q from './cuentas.js';
@@ -98,11 +99,13 @@ export function lista(ctx, c) {
   c.innerHTML = `
     <div class="encabezado"><h1>Deudas</h1><button class="btn-chico" id="nueva">+ Nueva</button></div>
     <div class="card"><div class="etiqueta">Total adeudado</div><div class="cifra">${pesos(total)}</div></div>
+    ${presupuestosUI.tarjetaPlan(e)}
     ${e.deudas.length === 0 ? '<div class="card vacio"><b>Sin deudas registradas</b>Toca “+ Nueva” para agregar la primera.</div>' : ''}
     ${activas.map((f) => fila(f.d, f.s)).join('')}
     ${liquidadas.length ? `<div class="seccion">Liquidadas</div>${liquidadas.map((d) => fila(d, C.situacion(d, e))).join('')}` : ''}`;
   c.querySelector('#nueva').onclick = () => ctx.ir('deudas', { vista: 'form' });
   c.querySelectorAll('.deuda[data-id]').forEach((b) => { b.onclick = () => ctx.ir('deudas', { vista: 'detalle', id: b.dataset.id }); });
+  presupuestosUI.enlazarPlan(ctx, c);
 }
 
 /* ================= Detalle ================= */

@@ -4,6 +4,7 @@ import * as L from './lector.js';
 import { aISO, parseMonto } from './calculos.js';
 import { analizar } from './capturas.js';
 import * as G from './graficas.js';
+import * as presupuestosUI from './presupuestos-ui.js';
 import * as V from './vinculos.js';
 import * as Q from './cuentas.js';
 import { opcionesCuenta } from './cuentas-ui.js';
@@ -53,6 +54,7 @@ export function lista(ctx, c) {
     <div class="encabezado"><h1>Compras</h1><button class="btn-chico" id="nueva">+ Nueva</button></div>
     <div class="card"><div class="etiqueta">Gastado este mes</div><div class="cifra">${pesos(totalMes)}</div>
       <div class="deuda-sub">${delMes.length} ${delMes.length === 1 ? 'compra' : 'compras'}</div></div>
+    ${presupuestosUI.tarjeta(e)}
     ${resumen}
     <button class="btn sec" id="pegar" style="max-width:none;margin-top:0">Leer un mensaje del banco</button>
     <button class="btn sec" id="importar" style="max-width:none">Importar del atajo</button>
@@ -61,6 +63,7 @@ export function lista(ctx, c) {
     ${(e.sinEntender || []).length ? `<button class="enlace" id="sin" style="margin:18px auto">Mensajes que no entendí (${e.sinEntender.length})</button>` : ''}`;
 
   c.querySelector('#nueva').onclick = () => { borrador = null; ctx.ir('compras', { vista: 'compra' }); };
+  presupuestosUI.enlazar(ctx, c);
   c.querySelector('#pegar').onclick = () => modalPegar(ctx);
   c.querySelector('#importar').onclick = () => importarArchivos(ctx);
   c.querySelector('#guia').onclick = () => ctx.ir('compras', { vista: 'guia' });
