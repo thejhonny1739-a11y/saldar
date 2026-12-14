@@ -11,7 +11,7 @@ import * as nube from './nube.js';
 import * as importarUI from './importar-ui.js';
 
 const app = document.getElementById('app');
-const VERSION_APP = '1.7.0';
+const VERSION_APP = '1.8.0';
 const LARGO_PIN = 6;
 const BLOQUEO_SEGUNDOS = 60; // se bloquea al volver tras estar tanto tiempo en segundo plano
 

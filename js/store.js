@@ -13,6 +13,7 @@ export const estadoInicial = () => ({
   sinEntender: [],
   capturasVistas: [],
   importados: [],
+  presupuestos: {},
   aprendido: { comercios: {} },
   compromisos: [],
   cuentas: [],
@@ -34,6 +35,7 @@ export function migrar(estado) {
   e.sinEntender = Array.isArray(e.sinEntender) ? e.sinEntender : [];
   e.capturasVistas = Array.isArray(e.capturasVistas) ? e.capturasVistas : [];
   e.importados = Array.isArray(e.importados) ? e.importados : [];
+  e.presupuestos = e.presupuestos && typeof e.presupuestos === 'object' && !Array.isArray(e.presupuestos) ? e.presupuestos : {};
   e.aprendido = { comercios: {}, ...(e.aprendido || {}) };
   e.ajustes = { ...base.ajustes, ...(estado.ajustes || {}) };
   e.ajustes.recordatorio = { ...base.ajustes.recordatorio, ...(e.ajustes.recordatorio || {}) };
