@@ -165,8 +165,8 @@ export function detalle(ctx, c, id) {
   c.querySelectorAll('[data-deshacer]').forEach((b) => {
     b.onclick = async () => {
       const h = d.historial.find((x) => x.id === b.dataset.deshacer);
-      if (!h || !confirm(`¿Deshacer el abono de ${pesos(h.monto)}? El saldo vuelve a subir.`)) return;
-      d.saldo += h.monto;
+      if (!h || !confirm(h.importado ? `¿Quitar el abono de ${pesos(h.monto)} importado de la hoja? El saldo no cambia.` : `¿Deshacer el abono de ${pesos(h.monto)}? El saldo vuelve a subir.`)) return;
+      if (!h.importado) d.saldo += h.monto; // lo importado nunca bajó el saldo
       const pg = e.pagos.find((x) => x.id === h.pagoId);
       if (pg && pg.cuentaId) { const cu = (e.cuentas || []).find((k) => k.id === pg.cuentaId); if (cu) cu.saldo += pg.monto; }
       d.historial = d.historial.filter((x) => x.id !== h.id);

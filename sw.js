@@ -1,6 +1,6 @@
 // Service worker de Saldar: guarda la app en caché para que abra sin internet.
 // Al cambiar cualquier archivo, sube el número de VERSION.
-const VERSION = 'saldar-v21';
+const VERSION = 'saldar-v22';
 const ARCHIVOS = [
   './',
   './index.html',
@@ -26,6 +26,8 @@ const ARCHIVOS = [
   './js/cuentas.js',
   './js/cuentas-ui.js',
   './js/nube.js',
+  './js/importar.js',
+  './js/importar-ui.js',
   './icons/icon-180.png',
   './icons/icon-192.png',
   './icons/icon-512.png'
